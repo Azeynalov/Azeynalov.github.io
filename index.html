@@ -21,11 +21,11 @@
           <span></span>
         </button>
         <ul class="nav-links" id="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About Me</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#hobbies">Hobbies</a></li>
-          <li><a class="nav-contact" href="#contact">Contact</a></li>
+          <li><a href="#home" data-panel-link="home">Home</a></li>
+          <li><a href="#about" data-panel-link="about" aria-controls="about" aria-expanded="false">About Me</a></li>
+          <li><a href="#projects" data-panel-link="projects" aria-controls="projects" aria-expanded="false">Projects</a></li>
+          <li><a href="#hobbies" data-panel-link="hobbies" aria-controls="hobbies" aria-expanded="false">Hobbies</a></li>
+          <li><a class="nav-contact" href="#contact" data-panel-link="contact" aria-controls="contact" aria-expanded="false">Contact</a></li>
         </ul>
       </nav>
     </header>
@@ -42,19 +42,19 @@
           <h1 id="hero-title">Welcome to My Website!</h1>
           <p class="hero-intro">I’m a first-year Information Technology student at ADA University. I’ve been familiar with coding for around four years, and this website shares my background, interests, and three projects from my SITE 1101 course.</p>
           <div class="overview-grid" aria-label="Explore this website">
-            <a class="overview-card overview-about" href="#about">
+            <a class="nav-card overview-card overview-about" href="#about" data-panel-link="about" aria-controls="about" aria-expanded="false">
               <span class="overview-icon" aria-hidden="true">01</span>
               <span class="overview-title">About Me</span>
               <span class="overview-description">Learn more about my studies at ADA University and coding background</span>
               <span class="overview-arrow" aria-hidden="true">→</span>
             </a>
-            <a class="overview-card overview-projects" href="#projects">
+            <a class="nav-card overview-card overview-projects" href="#projects" data-panel-link="projects" aria-controls="projects" aria-expanded="false">
               <span class="overview-icon" aria-hidden="true">02</span>
               <span class="overview-title">My Projects</span>
               <span class="overview-description">Watch demos of my three SITE 1101 projects on YouTube</span>
               <span class="overview-arrow" aria-hidden="true">→</span>
             </a>
-            <a class="overview-card overview-hobbies" href="#hobbies">
+            <a class="nav-card overview-card overview-hobbies" href="#hobbies" data-panel-link="hobbies" aria-controls="hobbies" aria-expanded="false">
               <span class="overview-icon" aria-hidden="true">03</span>
               <span class="overview-title">Hobbies &amp; Interests</span>
               <span class="overview-description">Chess, table tennis, Rubik's cubes, and learning C++</span>
@@ -64,11 +64,12 @@
         </div>
       </section>
 
-      <section class="content-section about-section" id="about" aria-labelledby="about-title">
+      <section class="content-section about-section collapsible-panel" id="about" aria-labelledby="about-title">
         <div class="wrap">
           <div class="section-heading">
             <span class="section-kicker">A little introduction</span>
             <h2 id="about-title">About Me</h2>
+            <button class="panel-close" type="button" data-panel-close>Close section <span aria-hidden="true">×</span></button>
           </div>
           <div class="about-card">
             <div class="about-monogram" aria-hidden="true">AZ</div>
@@ -80,50 +81,44 @@
         </div>
       </section>
 
-      <section class="content-section projects-section" id="projects" aria-labelledby="projects-title">
+      <section class="content-section projects-section collapsible-panel" id="projects" aria-labelledby="projects-title">
         <div class="wrap">
           <div class="section-heading">
             <span class="section-kicker">Class projects · SITE 1101</span>
             <h2 id="projects-title">My Projects</h2>
             <p class="section-subtitle">An overview of three projects I completed for SITE 1101, along with links to their YouTube videos.</p>
+            <button class="panel-close" type="button" data-panel-close>Close section <span aria-hidden="true">×</span></button>
           </div>
           <div class="project-grid">
           <article class="project-card project-one">
-            <div class="project-art art-one" aria-hidden="true">
-              <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core">01</div>
-              <span class="art-label">IDEA → BUILD</span>
-            </div>
-            <div class="project-info">
-              <div class="project-meta"><span>01</span><span>SITE 1101</span></div>
-              <h3>Digital Logic &amp; Information Systems Fundamentals</h3>
+            <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-details-1">
+              <span class="project-number number-mint" aria-hidden="true">01</span>
+              <span class="project-toggle-copy"><span class="project-meta">SITE 1101</span><span class="project-title">Digital Logic &amp; Information Systems Fundamentals</span><span class="project-action"><span class="project-action-label">Read More</span> <span aria-hidden="true">→</span></span></span>
+            </button>
+            <div class="project-details" id="project-details-1" hidden>
               <p>Exploring how computers represent, process, and communicate information using binary and digital logic.</p>
               <div class="project-tags" aria-label="Project topics"><span>Digital Logic</span><span>Information Systems</span><span>SITE 1101</span></div>
               <a class="project-link" href="https://youtu.be/2Eutr8lF8iw?si=9j4rTx1DSr14Gn4l" target="_blank" rel="noopener noreferrer">Watch Video <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="project-card project-two">
-            <div class="project-art art-two" aria-hidden="true">
-              <div class="code-window"><div class="window-dots"><i></i><i></i><i></i></div><code><b>for</b> idea <b>in</b> ideas:<br />&nbsp;&nbsp;<em>make</em>(idea)<br /><small># keep exploring</small></code></div>
-              <span class="art-spark">✳</span>
-            </div>
-            <div class="project-info">
-              <div class="project-meta"><span>02</span><span>SITE 1101</span></div>
-              <h3>Hour of Code Community Outreach</h3>
+            <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-details-2">
+              <span class="project-number number-peach" aria-hidden="true">02</span>
+              <span class="project-toggle-copy"><span class="project-meta">SITE 1101</span><span class="project-title">Hour of Code Community Outreach</span><span class="project-action"><span class="project-action-label">Read More</span> <span aria-hidden="true">→</span></span></span>
+            </button>
+            <div class="project-details" id="project-details-2" hidden>
               <p>Introducing programming fundamentals to school students through interactive coding activities.</p>
               <div class="project-tags" aria-label="Project topics"><span>Community Outreach</span><span>Coding Education</span><span>SITE 1101</span></div>
               <a class="project-link" href="https://youtu.be/W0pAVSOq6uo?si=MFTo8-ONJr32XgCj" target="_blank" rel="noopener noreferrer">Watch Video <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="project-card project-three">
-            <div class="project-art art-three" aria-hidden="true">
-              <div class="track-line"></div><div class="robot"><span></span><i></i><i></i></div>
-              <span class="track-label">FOLLOW THE LINE</span>
-              <span class="track-node node-one"></span><span class="track-node node-two"></span>
-            </div>
-            <div class="project-info">
-              <div class="project-meta"><span>03</span><span>Team 33 · SITE 1101</span></div>
-              <h3>Autonomous EV3 Line-Following Robot</h3>
-              <p>Programmed a LEGO Mindstorms EV3 robot in MakeCode JavaScript with PD control, sensor filtering, and corner recovery as part of Team 33.</p>
+            <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-details-3">
+              <span class="project-number number-blue" aria-hidden="true">03</span>
+              <span class="project-toggle-copy"><span class="project-meta">Team 33 · SITE 1101</span><span class="project-title">Team 33 EV3 Line-Following Robot</span><span class="project-action"><span class="project-action-label">Read More</span> <span aria-hidden="true">→</span></span></span>
+            </button>
+            <div class="project-details" id="project-details-3" hidden>
+              <p>Programmed a LEGO Mindstorms EV3 robot with MakeCode JavaScript, PD control, sensor filtering, and corner recovery.</p>
               <div class="project-tags" aria-label="Project topics"><span>MakeCode JavaScript</span><span>PD Control</span><span>Team 33</span><span>SITE 1101</span></div>
               <a class="project-link" href="https://youtu.be/2XuEFLyjrfk?si=EfhSEWDOqhN_KfLu" target="_blank" rel="noopener noreferrer">Watch Video <span aria-hidden="true">→</span></a>
             </div>
@@ -131,12 +126,13 @@
         </div>
       </section>
 
-      <section class="content-section hobbies-section" id="hobbies" aria-labelledby="hobbies-title">
+      <section class="content-section hobbies-section collapsible-panel" id="hobbies" aria-labelledby="hobbies-title">
         <div class="wrap">
           <div class="section-heading">
             <span class="section-kicker">Away from the keyboard</span>
             <h2 id="hobbies-title">Hobbies &amp; Interests</h2>
             <p class="section-subtitle">A few things I enjoy in my free time.</p>
+            <button class="panel-close" type="button" data-panel-close>Close section <span aria-hidden="true">×</span></button>
           </div>
           <div class="hobby-grid">
             <article class="hobby-card"><span class="hobby-icon icon-coral" aria-hidden="true">◉</span><h3>Table Tennis</h3><p>A quick game is a fun way to reset between study sessions.</p></article>
@@ -147,11 +143,12 @@
         </div>
       </section>
 
-      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <section class="contact-section collapsible-panel" id="contact" aria-labelledby="contact-title">
         <div class="wrap contact-card">
           <div>
             <span class="section-kicker">Find me online</span>
             <h2 id="contact-title">Let’s stay connected.</h2>
+            <button class="panel-close" type="button" data-panel-close>Close section <span aria-hidden="true">×</span></button>
           </div>
           <div class="profile-links">
             <a href="https://github.com/Azeynalov" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
