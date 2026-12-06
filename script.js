@@ -199,9 +199,15 @@ document.querySelectorAll(".match-question").forEach((question) => {
       explorerScoreOutput.textContent = `${[...quizSelections.values()].reduce((total, score) => total + score, 0)} / 30`;
 
       question.querySelectorAll(".match-choice").forEach((option) => {
-        option.setAttribute("aria-pressed", String(option === choice));
+        const isSelected = option === choice;
+        const isCorrect = Number(option.dataset.score) > 0;
+        option.setAttribute("aria-pressed", String(isSelected));
+        option.classList.toggle("is-correct", isSelected && isCorrect);
+        option.classList.toggle("is-incorrect", isSelected && !isCorrect);
       });
       matchNote.textContent = choice.dataset.note;
+      matchNote.classList.toggle("is-correct", newScore > 0);
+      matchNote.classList.toggle("is-incorrect", newScore === 0);
     });
   });
 });
