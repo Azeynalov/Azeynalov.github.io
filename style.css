@@ -337,15 +337,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid #1d6fd6; outline-offs
 }
 
 .collapsible-panel { scroll-margin-top: 88px; }
-.collapsible-panel[hidden], .project-details[hidden] { display: none !important; }
-.panel-close { display: inline-flex; min-height: 36px; align-items: center; gap: 8px; margin-top: 18px; padding: 7px 12px; border: 1px solid #bddaf7; border-radius: 999px; color: #1e4b7a; background: #f7fbff; font-size: 11px; font-weight: 700; cursor: pointer; transition: background .2s ease, color .2s ease; }
-.panel-close:hover { color: #fff; background: #1b6ec2; }
+.collapsible-panel[hidden], .project-details[hidden], .home-view[hidden], .site-footer[hidden] { display: none !important; }
+.panel-close { display: inline-flex; min-height: 36px; align-items: center; gap: 8px; margin-top: 18px; padding: 7px 12px; border: 1px solid #bddaf7; border-radius: 999px; color: #1e4b7a; background: #f7fbff; font-size: 11px; font-weight: 700; cursor: pointer; transition: transform .25s ease, background .2s ease, color .2s ease; }
+.panel-close:hover { transform: translateY(-2px) scale(1.02); color: #fff; background: #1b6ec2; }
 .panel-close span { font-size: 16px; line-height: 1; }
 .nav-card, .project-card, .hobby-card { transition: transform .25s ease, box-shadow .25s ease; }
-.nav-card:hover, .project-card:hover, .hobby-card:hover { z-index: 2; transform: scale(1.03); }
+.nav-card:hover, .project-card:hover, .hobby-card:hover { z-index: 2; transform: translateY(-3px) scale(1.02); }
 .nav-card[aria-expanded="true"] { border-color: #1b6ec2; box-shadow: 0 0 0 2px rgb(27 110 194 / 12%); }
 
-.project-toggle { display: flex; width: 100%; min-height: 136px; align-items: center; gap: 16px; padding: 20px; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
+.project-toggle { display: flex; width: 100%; min-height: 136px; align-items: center; gap: 16px; padding: 20px; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; transition: transform .25s ease, background .2s ease; }
 .project-number { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 15px; font-size: 15px; }
 .project-toggle-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: flex-start; gap: 7px; }
 .project-toggle .project-meta { display: block; color: #1b6ec2; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
@@ -357,7 +357,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid #1d6fd6; outline-offs
 .project-details { padding: 0 20px 20px; border-top: 1px solid #e1effc; }
 .project-details p { margin: 16px 0 0; color: #405d78; font-size: 13px; line-height: 1.7; }
 .project-details .project-tags { margin-top: 14px; }
-.project-details .project-link { margin-top: 15px; }
+.project-details .youtube-btn { margin-top: 16px; }
+.youtube-btn { position: relative; z-index: 5; display: inline-flex; min-height: 42px; align-items: center; gap: 9px; padding: 9px 14px; border: 1px solid #1d6fd6; border-radius: 6px; color: #fff; background: #1d6fd6; font-size: 12px; font-weight: 700; line-height: 1.4; pointer-events: auto; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+.youtube-btn:hover, .youtube-btn:focus-visible { transform: translateY(-2px) scale(1.02); color: #fff; background: #1556a8; box-shadow: 0 5px 12px rgb(29 111 214 / 23%); }
+.youtube-btn span { color: inherit; }
+.project-card:hover .youtube-btn { z-index: 6; }
+.project-toggle:hover { transform: translateY(-2px) scale(1.01); background: #f7fbff; }
+.project-details p + .project-tags { margin-top: 16px; }
 
 @media (max-width: 620px) {
   .project-toggle { min-height: 122px; gap: 13px; padding: 17px; }

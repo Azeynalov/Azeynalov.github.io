@@ -2,6 +2,8 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const panelLinks = [...document.querySelectorAll("[data-panel-link]")];
 const panels = [...document.querySelectorAll(".collapsible-panel")];
+const homeView = document.querySelector(".home-view");
+const siteFooter = document.querySelector(".site-footer");
 const projectToggles = [...document.querySelectorAll(".project-toggle")];
 const panelCloseButtons = [...document.querySelectorAll("[data-panel-close]")];
 const activeAnimations = new WeakMap();
@@ -48,32 +50,41 @@ function animateVisibility(element, shouldShow) {
   };
 }
 
-function syncPanelLinks(activePanelId = "") {
+function syncPanelLinks(activePanelId = "home") {
   panelLinks.forEach((link) => {
     link.setAttribute("aria-expanded", String(link.dataset.panelLink === activePanelId));
   });
 }
 
-function closePanel(panel) {
+function closePanel(panel, { immediate = false } = {}) {
   if (panel.hidden || !panel.classList.contains("is-open")) return;
   panel.classList.remove("is-open");
-  animateVisibility(panel, false);
-  syncPanelLinks();
+  if (immediate) {
+    resetAnimation(panel);
+    panel.hidden = true;
+  } else {
+    animateVisibility(panel, false);
+  }
 }
 
 function openPanel(panel, { toggle = false, scroll = true } = {}) {
   if (!panel) return;
 
   if (toggle && !panel.hidden && panel.classList.contains("is-open")) {
-    closePanel(panel);
-    document.querySelector("#home").scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    closePanel(panel, { immediate: true });
+    homeView.hidden = false;
+    siteFooter.hidden = false;
+    syncPanelLinks("home");
+    homeView.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
     return;
   }
 
   panels.forEach((otherPanel) => {
-    if (otherPanel !== panel) closePanel(otherPanel);
+    if (otherPanel !== panel) closePanel(otherPanel, { immediate: true });
   });
 
+  homeView.hidden = true;
+  siteFooter.hidden = true;
   if (panel.hidden || !panel.classList.contains("is-open")) animateVisibility(panel, true);
   panel.classList.add("is-open");
   syncPanelLinks(panel.id);
@@ -90,18 +101,24 @@ panels.forEach((panel) => {
 });
 
 document.addEventListener("click", (event) => {
-  const panelLink = event.target.closest("[data-panel-link]");
+  const panelLink = event.target.closest?.("[data-panel-link]");
   if (!panelLink) return;
 
   event.preventDefault();
   const panelId = panelLink.dataset.panelLink;
 
   if (panelId === "home") {
-    panels.forEach(closePanel);
-    syncPanelLinks();
-    document.querySelector("#home").scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    panels.forEach((panel) => closePanel(panel, { immediate: true }));
+    homeView.hidden = false;
+    siteFooter.hidden = false;
+    syncPanelLinks("home");
+    history.pushState({ panelId: "home" }, "", `${window.location.pathname}${window.location.search}#home`);
+    homeView.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
   } else {
+    const isActive = !document.getElementById(panelId).hidden;
     openPanel(document.getElementById(panelId), { toggle: true });
+    const nextPanelId = isActive ? "home" : panelId;
+    history.pushState({ panelId: nextPanelId }, "", `${window.location.pathname}${window.location.search}#${nextPanelId}`);
   }
 });
 
@@ -119,14 +136,31 @@ projectToggles.forEach((toggle) => {
 panelCloseButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const panel = button.closest(".collapsible-panel");
-    closePanel(panel);
-    document.querySelector("#home").scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    closePanel(panel, { immediate: true });
+    homeView.hidden = false;
+    siteFooter.hidden = false;
+    syncPanelLinks("home");
+    history.pushState({ panelId: "home" }, "", `${window.location.pathname}${window.location.search}#home`);
+    homeView.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
     document.querySelector(`.nav-card[href="#${panel.id}"]`)?.focus();
   });
 });
 
 const initialPanel = panels.find((panel) => `#${panel.id}` === window.location.hash);
 if (initialPanel) openPanel(initialPanel);
+else if (window.location.hash === "#home") syncPanelLinks("home");
+
+window.addEventListener("popstate", () => {
+  const panel = panels.find((section) => `#${section.id}` === window.location.hash);
+  if (panel) {
+    openPanel(panel, { scroll: false });
+  } else {
+    panels.forEach((section) => closePanel(section, { immediate: true }));
+    homeView.hidden = false;
+    siteFooter.hidden = false;
+    syncPanelLinks("home");
+  }
+});
 
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
