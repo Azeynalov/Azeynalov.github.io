@@ -20,20 +20,20 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 
 const questBriefings = {
   1: {
-    title: "Foundations",
-    copy: "My starting point is DIM-level Python and HTML basics. I’ve been curious about coding for around four years and keep building on that foundation."
+    title: "DIM & Code Roots",
+    copy: "I have DIM-level basics in Python and HTML, and I’ve been familiar with coding for around four years. That early curiosity is where my learning started."
   },
   2: {
     title: "Hardware & Logic",
-    copy: "For SITE 1101 Project 01, we built NOT, OR, and AND logic gates, then tested their outputs by demonstrating when an LED lights up."
+    copy: "For SITE 1101 Project 1, we built NOT, AND, and OR logic gates, then tested and demonstrated their output behavior, including lighting an LED."
   },
   3: {
     title: "Outreach & Robotics",
-    copy: "SITE 1101 Project 02 was an Hour of Code community activity. In Project 03, Team 33 built an EV3 line-following robot using MakeCode JavaScript, sensor filtering, and corner recovery."
+    copy: "This stage brings together SITE 1101 Project 2, Hour of Code, and Project 3, Team 33’s EV3 line-following robot with MakeCode JavaScript, sensor filtering, and corner recovery."
   },
   4: {
-    title: "Next Quest — C++ & Hobbies",
-    copy: "I watch C++ tutorials when I have free time because it matters for my professional future. Chess helps me think ahead, table tennis clears my head with friends, and solving 3x3, 4x4, and Pyraminx cubes is super fun."
+    title: "C++ & Off-Screen Focus",
+    copy: "I watch C++ tutorials in my free time because it matters for my professional future. Chess helps me think ahead, table tennis clears my head with friends, and solving 3x3, 4x4, and Pyraminx cubes is super fun."
   }
 };
 
