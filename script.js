@@ -6,8 +6,36 @@ const homeView = document.querySelector(".home-view");
 const siteFooter = document.querySelector(".site-footer");
 const projectToggles = [...document.querySelectorAll(".project-toggle")];
 const panelCloseButtons = [...document.querySelectorAll("[data-panel-close]")];
+const questStages = [...document.querySelectorAll(".quest-stage")];
+const questProgressTrack = document.querySelector("#quest-progress");
+const questProgressFill = document.querySelector("#quest-progress-fill");
+const questProgressLabel = document.querySelector("#quest-progress-label");
+const questXpOutput = document.querySelector("#quest-xp");
+const exploredStages = new Set();
+const quizSelections = new Map();
+const explorerScoreOutput = document.querySelector("#explorer-score");
+const matchNote = document.querySelector("#match-note");
 const activeAnimations = new WeakMap();
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const questBriefings = {
+  1: {
+    title: "Foundations",
+    copy: "My starting point is DIM-level Python and HTML basics. I’ve been curious about coding for around four years and keep building on that foundation."
+  },
+  2: {
+    title: "Hardware & Logic",
+    copy: "For SITE 1101 Project 01, we built NOT, OR, and AND logic gates, then tested their outputs by demonstrating when an LED lights up."
+  },
+  3: {
+    title: "Outreach & Robotics",
+    copy: "SITE 1101 Project 02 was an Hour of Code community activity. In Project 03, Team 33 built an EV3 line-following robot using MakeCode JavaScript, sensor filtering, and corner recovery."
+  },
+  4: {
+    title: "Next Quest — C++ & Hobbies",
+    copy: "I watch C++ tutorials when I have free time because it matters for my professional future. Chess helps me think ahead, table tennis clears my head with friends, and solving 3x3, 4x4, and Pyraminx cubes is super fun."
+  }
+};
 
 function resetAnimation(element) {
   activeAnimations.get(element)?.cancel();
@@ -130,6 +158,51 @@ projectToggles.forEach((toggle) => {
     toggle.closest(".project-card").classList.toggle("is-expanded", shouldShow);
     toggle.querySelector(".project-action-label").textContent = shouldShow ? "Show Less" : "Read More";
     animateVisibility(details, shouldShow);
+  });
+});
+
+questStages.forEach((stageButton) => {
+  stageButton.addEventListener("click", () => {
+    const stage = stageButton.dataset.stage;
+    const isNewStage = !exploredStages.has(stage);
+    exploredStages.add(stage);
+
+    questStages.forEach((button) => {
+      const isActive = button === stageButton;
+      button.setAttribute("aria-pressed", String(isActive));
+      button.classList.toggle("is-active", isActive);
+      button.classList.toggle("is-explored", exploredStages.has(button.dataset.stage));
+      button.querySelector(".stage-status").textContent = isActive ? "Current stage" : exploredStages.has(button.dataset.stage) ? "Explored" : "Available";
+    });
+
+    const stageCount = exploredStages.size;
+    const progress = stageCount * 25;
+    questProgressTrack.setAttribute("aria-valuenow", String(progress));
+    questProgressFill.style.width = `${progress}%`;
+    questProgressLabel.textContent = `${stageCount} of 4 ${stageCount === 1 ? "stage" : "stages"} explored`;
+    questXpOutput.textContent = `${stageCount * 25} XP`;
+
+    const briefing = questBriefings[stage];
+    document.querySelector("#briefing-level").textContent = `Level ${stage}`;
+    document.querySelector("#briefing-xp").textContent = isNewStage ? "+25 XP earned" : "Checkpoint revisited";
+    document.querySelector("#briefing-title").textContent = briefing.title;
+    document.querySelector("#briefing-copy").textContent = briefing.copy;
+    document.querySelector("#quest-briefing").hidden = false;
+  });
+});
+
+document.querySelectorAll(".match-question").forEach((question) => {
+  question.querySelectorAll(".match-choice").forEach((choice) => {
+    choice.addEventListener("click", () => {
+      const newScore = Number(choice.dataset.score);
+      quizSelections.set(question.dataset.question, newScore);
+      explorerScoreOutput.textContent = `${[...quizSelections.values()].reduce((total, score) => total + score, 0)} / 30`;
+
+      question.querySelectorAll(".match-choice").forEach((option) => {
+        option.setAttribute("aria-pressed", String(option === choice));
+      });
+      matchNote.textContent = choice.dataset.note;
+    });
   });
 });
 

@@ -78,6 +78,85 @@
               <p>This personal website brings together my coursework projects, coding profiles, and the things I enjoy doing outside of university.</p>
             </div>
           </div>
+          <section class="skill-quest" aria-labelledby="quest-title">
+            <div class="quest-heading">
+              <span class="section-kicker">A little about my path so far</span>
+              <h3 id="quest-title">About &amp; Journey</h3>
+              <p>Pick a level to explore what I’ve learned and what I’m working toward.</p>
+            </div>
+
+            <div class="quest-progress-summary">
+              <span id="quest-progress-label">0 of 4 stages explored</span>
+              <output id="quest-xp" for="quest-progress">0 XP</output>
+            </div>
+            <div class="quest-progress-track" id="quest-progress" role="progressbar" aria-label="Quest progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="quest-progress-fill" id="quest-progress-fill"></span>
+            </div>
+
+            <div class="quest-stages" role="group" aria-label="Journey levels">
+              <button class="quest-stage" type="button" data-stage="1" aria-pressed="false">
+                <span class="stage-level">Level 1</span>
+                <span class="stage-name">Foundations</span>
+                <span class="stage-status">Explore</span>
+              </button>
+              <button class="quest-stage" type="button" data-stage="2" aria-pressed="false">
+                <span class="stage-level">Level 2</span>
+                <span class="stage-name">Hardware &amp; Logic</span>
+                <span class="stage-status">Explore</span>
+              </button>
+              <button class="quest-stage" type="button" data-stage="3" aria-pressed="false">
+                <span class="stage-level">Level 3</span>
+                <span class="stage-name">Outreach &amp; Robotics</span>
+                <span class="stage-status">Explore</span>
+              </button>
+              <button class="quest-stage" type="button" data-stage="4" aria-pressed="false">
+                <span class="stage-level">Level 4</span>
+                <span class="stage-name">Next Quest</span>
+                <span class="stage-status">Explore</span>
+              </button>
+            </div>
+
+            <article class="quest-briefing" id="quest-briefing" aria-live="polite" hidden>
+              <div class="briefing-topline"><span id="briefing-level">Level 1</span><span id="briefing-xp">+25 XP</span></div>
+              <h4 id="briefing-title"></h4>
+              <p id="briefing-copy"></p>
+            </article>
+
+            <section class="quick-check" aria-labelledby="quick-check-title">
+              <div class="quick-check-heading">
+                <div>
+                  <span class="section-kicker">Three quick questions</span>
+                  <h3 id="quick-check-title">Hobby &amp; Tech Match</h3>
+                </div>
+                <div class="explorer-score" aria-live="polite">
+                  <span>Explorer Score</span>
+                  <output id="explorer-score">0 / 30</output>
+                </div>
+              </div>
+              <fieldset class="match-question" data-question="background">
+                <legend>What describes my coding starting point?</legend>
+                <div class="match-choices">
+                  <button type="button" class="match-choice" data-score="10" data-note="That’s it: I’ve been familiar with coding for about four years, with DIM-level Python and HTML basics.">Python and HTML, with around four years of coding familiarity</button>
+                  <button type="button" class="match-choice" data-score="0" data-note="Coding is the main focus of my studies, but my creative interests keep growing too.">Mainly digital art and animation</button>
+                </div>
+              </fieldset>
+              <fieldset class="match-question" data-question="project">
+                <legend>Which project involved building logic gates?</legend>
+                <div class="match-choices">
+                  <button type="button" class="match-choice" data-score="10" data-note="Correct: Project 01 was about making and testing NOT, OR, and AND gates.">SITE 1101 Project 01: NOT, OR, and AND gates</button>
+                  <button type="button" class="match-choice" data-score="0" data-note="The EV3 robot was Project 03; Project 01 focused on logic gates.">The Team 33 EV3 line-following robot</button>
+                </div>
+              </fieldset>
+              <fieldset class="match-question" data-question="reset">
+                <legend>What helps me reset away from coding?</legend>
+                <div class="match-choices">
+                  <button type="button" class="match-choice" data-score="10" data-note="Exactly: table tennis clears my head, chess helps me think ahead, and solving cubes is fun.">Table tennis, chess, and twisty cubes</button>
+                  <button type="button" class="match-choice" data-score="0" data-note="I do enjoy learning C++, but these are the hobbies I use to recharge.">More time at the computer</button>
+                </div>
+              </fieldset>
+              <p class="match-note" id="match-note" aria-live="polite">Choose an answer to discover a little more about me.</p>
+            </section>
+          </section>
         </div>
       </section>
 
