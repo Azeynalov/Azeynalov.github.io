@@ -110,8 +110,12 @@ h1, h2 { font-family: var(--display); letter-spacing: 0; }
 .project-meta span:first-child { color: #e66c54; }
 .project-info h3 { margin: 14px 0 7px; font: 600 21px/1.25 var(--display); }
 .project-info p { min-height: 88px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
-.project-link { display: inline-flex; gap: 12px; align-items: center; margin-top: 17px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11px; font-weight: 700; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
+.project-tags span { padding: 4px 7px; border: 1px solid #d5ddd3; border-radius: 2px; color: #53645d; font-size: 9px; font-weight: 600; line-height: 1.4; }
+.project-link { display: inline-flex; min-height: 38px; gap: 12px; align-items: center; margin-top: 17px; padding: 0 11px; border: 1px solid var(--ink); font-size: 11px; font-weight: 700; transition: color .2s, background .2s; }
+.project-link:hover, .project-link:focus-visible { color: #fff; background: var(--ink); }
 .project-link span { color: #e66c54; font-size: 15px; }
+.project-link:hover span, .project-link:focus-visible span { color: var(--lime); }
 
 .contact { background: var(--ink); color: var(--paper); }
 .contact .section-label { color: #b5c3bb; }
