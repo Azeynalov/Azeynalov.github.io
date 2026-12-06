@@ -4,6 +4,10 @@ const panelLinks = [...document.querySelectorAll("[data-panel-link]")];
 const panels = [...document.querySelectorAll(".collapsible-panel")];
 const homeView = document.querySelector(".home-view");
 const siteFooter = document.querySelector(".site-footer");
+const zoomableImages = [...document.querySelectorAll("img.zoomable")];
+const imageLightbox = document.querySelector("#image-lightbox");
+const lightboxImage = document.querySelector("#lightbox-image");
+const lightboxCloseButton = document.querySelector(".lightbox-close");
 const projectToggles = [...document.querySelectorAll(".project-toggle")];
 const panelCloseButtons = [...document.querySelectorAll("[data-panel-close]")];
 const questStages = [...document.querySelectorAll(".quest-stage")];
@@ -17,6 +21,44 @@ const explorerScoreOutput = document.querySelector("#explorer-score");
 const matchNote = document.querySelector("#match-note");
 const activeAnimations = new WeakMap();
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lightboxTrigger = null;
+
+function openImageLightbox(image) {
+  lightboxTrigger = image;
+  lightboxImage.src = image.currentSrc || image.src;
+  lightboxImage.alt = image.alt;
+  imageLightbox.hidden = false;
+  document.body.classList.add("lightbox-open");
+  lightboxCloseButton.focus();
+}
+
+function closeImageLightbox() {
+  if (imageLightbox.hidden) return;
+  imageLightbox.hidden = true;
+  lightboxImage.removeAttribute("src");
+  document.body.classList.remove("lightbox-open");
+  lightboxTrigger?.focus();
+  lightboxTrigger = null;
+}
+
+zoomableImages.forEach((image) => {
+  image.setAttribute("role", "button");
+  image.setAttribute("tabindex", "0");
+  image.setAttribute("aria-haspopup", "dialog");
+  image.setAttribute("aria-label", `View larger image: ${image.alt}`);
+  image.addEventListener("click", () => openImageLightbox(image));
+  image.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openImageLightbox(image);
+    }
+  });
+});
+
+lightboxCloseButton.addEventListener("click", closeImageLightbox);
+imageLightbox.addEventListener("click", (event) => {
+  if (event.target === imageLightbox) closeImageLightbox();
+});
 
 const questBriefings = {
   1: {
@@ -257,6 +299,17 @@ navLinks.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !imageLightbox.hidden) {
+    closeImageLightbox();
+    return;
+  }
+
+  if (event.key === "Tab" && !imageLightbox.hidden) {
+    event.preventDefault();
+    lightboxCloseButton.focus();
+    return;
+  }
+
   if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation menu");

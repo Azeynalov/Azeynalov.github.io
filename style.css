@@ -435,3 +435,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid #1d6fd6; outline-offs
   .match-choice { padding: 10px 11px; }
   .quest-briefing { padding: 15px; }
 }
+
+.zoomable { cursor: zoom-in; }
+.zoomable:focus-visible { outline: 3px solid #1d6fd6; outline-offset: 4px; }
+body.lightbox-open { overflow: hidden; }
+.image-lightbox { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 28px; background: rgb(7 20 36 / 88%); backdrop-filter: blur(5px); }
+.image-lightbox[hidden] { display: none !important; }
+.lightbox-image { display: block; width: auto; height: auto; max-width: min(94vw, 1280px); max-height: 88vh; object-fit: contain; border: 1px solid rgb(255 255 255 / 28%); border-radius: 12px; box-shadow: 0 24px 80px rgb(0 0 0 / 45%); }
+.lightbox-close { position: absolute; top: max(18px, env(safe-area-inset-top)); right: max(18px, env(safe-area-inset-right)); z-index: 1; display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgb(255 255 255 / 40%); border-radius: 50%; color: #fff; background: rgb(15 41 66 / 78%); font-size: 30px; line-height: 1; cursor: pointer; transition: transform .2s ease, background .2s ease; }
+.lightbox-close:hover { transform: scale(1.05); background: #1d6fd6; }
+
+@media (max-width: 600px) {
+  .image-lightbox { padding: 18px; }
+  .lightbox-image { max-width: 96vw; max-height: 82vh; border-radius: 9px; }
+  .lightbox-close { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: 42px; height: 42px; }
+}

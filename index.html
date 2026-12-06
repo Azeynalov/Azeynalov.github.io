@@ -34,7 +34,7 @@
       <section class="welcome-section home-view" id="home" aria-labelledby="hero-title">
         <div class="wrap welcome-content">
           <div class="profile-avatar">
-            <img class="profile-photo" src="images/profile.jpg" alt="Arif Zeynalov" />
+            <img class="profile-photo zoomable" src="images/profile.jpg" alt="Arif Zeynalov" />
           </div>
           <p class="welcome-eyebrow">First-year IT student · ADA University</p>
           <h1 id="hero-title">Welcome to My Website!</h1>
@@ -174,7 +174,7 @@
             </button>
             <div class="project-details" id="project-details-1" hidden>
               <p>For SITE 1101 Project 01, we built logic gates by constructing NOT, OR, and AND circuits, then tested and demonstrated their output behavior, including lighting an LED when the logic conditions were met.</p>
-              <img class="project-preview-img" src="images/project1.jpg" alt="NOT, OR, and AND logic-gate project demonstration with an LED output" />
+              <img class="project-preview-img zoomable" src="images/project1.jpg" alt="NOT, OR, and AND logic-gate project demonstration with an LED output" />
               <div class="project-tags" aria-label="Project topics"><span>NOT Gate</span><span>OR Gate</span><span>AND Gate</span><span>SITE 1101 · Project 01</span></div>
               <a class="youtube-btn project-link" href="https://youtu.be/2Eutr8lF8iw?si=9j4rTx1DSr14Gn4l" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">→</span></a>
             </div>
@@ -186,7 +186,7 @@
             </button>
             <div class="project-details" id="project-details-2" hidden>
               <p>Introducing programming fundamentals to school students through interactive coding activities.</p>
-              <img class="project-preview-img" src="images/project2.jpg" alt="Students taking part in the Hour of Code community outreach activity" />
+              <img class="project-preview-img zoomable" src="images/project2.jpg" alt="Students taking part in the Hour of Code community outreach activity" />
               <div class="project-tags" aria-label="Project topics"><span>Community Outreach</span><span>Coding Education</span><span>SITE 1101</span></div>
               <a class="youtube-btn project-link" href="https://youtu.be/W0pAVSOq6uo?si=MFTo8-ONJr32XgCj" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">→</span></a>
             </div>
@@ -198,7 +198,7 @@
             </button>
             <div class="project-details" id="project-details-3" hidden>
               <p>Programmed a LEGO Mindstorms EV3 robot with MakeCode JavaScript, PD control, sensor filtering, and corner recovery.</p>
-              <img class="project-preview-img" src="images/project3.jpg" alt="Team 33 LEGO Mindstorms EV3 line-following robot" />
+              <img class="project-preview-img zoomable" src="images/project3.jpg" alt="Team 33 LEGO Mindstorms EV3 line-following robot" />
               <div class="project-tags" aria-label="Project topics"><span>MakeCode JavaScript</span><span>PD Control</span><span>Team 33</span><span>SITE 1101</span></div>
               <a class="youtube-btn project-link" href="https://youtu.be/2XuEFLyjrfk?si=EfhSEWDOqhN_KfLu" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">→</span></a>
             </div>
@@ -242,5 +242,9 @@
     <footer class="site-footer">
       <div class="wrap footer-inner"><a class="footer-name" href="#home" data-panel-link="home">Arif Zeynalov</a><p>© <span id="current-year">2026</span> Arif Zeynalov. Built for SITE 1101.</p></div>
     </footer>
+    <div class="image-lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" tabindex="-1" hidden>
+      <button class="lightbox-close" type="button" aria-label="Close image preview">×</button>
+      <img class="lightbox-image" id="lightbox-image" src="" alt="" />
+    </div>
   </body>
 </html>
