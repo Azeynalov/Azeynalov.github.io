@@ -1,7 +1,7 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const panelLinks = [...document.querySelectorAll("[data-panel-link]")];
-const panels = [...document.querySelectorAll(".collapsible-panel")];
+const panels = [...document.querySelectorAll(".collapsible-panel, .game-branch")];
 const homeView = document.querySelector(".home-view");
 const siteFooter = document.querySelector(".site-footer");
 const zoomableImages = [...document.querySelectorAll("img.zoomable")];
@@ -155,6 +155,7 @@ function openPanel(panel, { toggle = false, scroll = true } = {}) {
 
   homeView.hidden = true;
   siteFooter.hidden = true;
+  panel.style.display = "";
   if (panel.hidden || !panel.classList.contains("is-open")) animateVisibility(panel, true);
   panel.classList.add("is-open");
   syncPanelLinks(panel.id);

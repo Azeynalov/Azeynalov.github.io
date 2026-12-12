@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
+    <script src="game.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -25,6 +26,7 @@
           <li><a href="#about" data-panel-link="about" aria-controls="about" aria-expanded="false">About Me</a></li>
           <li><a href="#projects" data-panel-link="projects" aria-controls="projects" aria-expanded="false">Projects</a></li>
           <li><a href="#hobbies" data-panel-link="hobbies" aria-controls="hobbies" aria-expanded="false">Hobbies</a></li>
+          <li><a href="#game-view" data-panel-link="game-view" aria-controls="game-view" aria-expanded="false">Game</a></li>
           <li><a class="nav-contact" href="#contact" data-panel-link="contact" aria-controls="contact" aria-expanded="false">Contact</a></li>
         </ul>
       </nav>
@@ -237,6 +239,70 @@
           </div>
         </div>
       </section>
+
+      <!-- START: OPTIONAL GAME BRANCH -->
+      <section id="game-view" class="page-section game-branch" style="display: none;" aria-labelledby="game-title" hidden>
+        <div class="wrap game-wrap">
+          <div class="game-heading">
+            <div>
+              <span class="section-kicker">Optional mini-game · Arif's quiz</span>
+              <h2 id="game-title">Quizlet Blast</h2>
+              <p>Blast the floating answer asteroids. Five correct hits clear a level; the timer runs across the whole level.</p>
+            </div>
+            <button class="game-back" type="button" data-panel-link="home">← Back to Home</button>
+          </div>
+
+          <div class="game-toolbar">
+            <div class="game-stats" aria-label="Mission stats">
+              <div class="game-stat"><span>Score</span><output id="game-score">0</output></div>
+              <div class="game-stat"><span>Level</span><output id="game-level">1 / 4</output></div>
+              <div class="game-stat"><span>Level points</span><output id="game-level-progress">0 / 50</output></div>
+              <div class="game-stat"><span>Streak</span><output id="game-streak">0</output></div>
+            </div>
+            <button class="game-restart" id="game-restart" type="button">Restart Mission</button>
+          </div>
+          <div class="game-progress-track" role="progressbar" aria-label="Current level points" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0">
+            <span class="game-progress-fill" id="game-progress-fill"></span>
+          </div>
+
+          <div class="game-layout">
+            <div class="game-arena-card">
+              <div class="game-arena-topline">
+                <span id="game-mission-status" role="status">Mission ready · click an answer asteroid</span>
+              </div>
+              <div class="game-canvas-wrap">
+                <canvas id="game-canvas" role="application" tabindex="0" aria-label="Space game. Click a floating answer asteroid or press 1, 2, or 3 to fire.">
+                  Your browser does not support the canvas game.
+                </canvas>
+                <div class="game-canvas-hud">
+                  <div class="game-hud-meta">
+                    <span id="game-question-topic">Hobby challenge</span>
+                    <span id="game-question-count">Question 1 / 5</span>
+                  </div>
+                  <p id="game-question-title">Loading quiz question…</p>
+                  <div class="game-hud-timer"><span>LEVEL TIMER</span><output id="game-timer" aria-live="polite">35s</output></div>
+                </div>
+                <div class="game-success" id="game-success" role="status" aria-live="assertive" hidden></div>
+              </div>
+              <p class="game-hint">Click an answer asteroid to fire. Keyboard: focus the canvas and press 1, 2, or 3.</p>
+            </div>
+
+            <section class="game-quiz" aria-labelledby="game-quiz-title">
+              <span class="game-quiz-kicker">Answer controls</span>
+              <h3 id="game-quiz-title">Aim and fire</h3>
+              <p class="game-quiz-instructions">Choose one of the floating asteroids, or use the keyboard shortcuts.</p>
+              <p class="game-feedback" id="game-feedback" aria-live="polite">Choose the asteroid with the best answer.</p>
+              <div class="game-answers game-sr-only" id="game-answers" role="group" aria-label="Answer choices">
+                <button type="button" class="game-answer" data-answer-index="0"></button>
+                <button type="button" class="game-answer" data-answer-index="1"></button>
+                <button type="button" class="game-answer" data-answer-index="2"></button>
+              </div>
+              <p class="game-upgrade-note">Correct hits add +10 points. Misses reset your streak but do not deduct points.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+      <!-- END: OPTIONAL GAME BRANCH -->
     </main>
 
     <footer class="site-footer">
